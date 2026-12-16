@@ -1,12 +1,10 @@
 package SENAI.Ipiranga.com.blogPessoal.Controller;
 
-
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,7 +24,7 @@ import SENAI.Ipiranga.com.blogPessoal.Service.UsuarioService;
 @RestController
 @CrossOrigin(origins="*", allowedHeaders="*")
 @RequestMapping("/usuario")
-public class usuarioController {
+public class UsuarioController {
 	
 	@Autowired
 	private UsuarioRepository repository;
@@ -38,30 +36,34 @@ public class usuarioController {
 	public ResponseEntity<List<Usuario>> getAll(){
 		return ResponseEntity.ok(repository.findAll());
 	}
+		
 	@GetMapping("/{id}")
 	public ResponseEntity<Usuario> getById(@PathVariable long id){
 		return repository.findById(id).map(resp->ResponseEntity.ok(resp))
 				.orElse(ResponseEntity.notFound().build());
-	
 	}
+
 	@PostMapping("/cadastrar")
 	public ResponseEntity<Usuario> post(@RequestBody Usuario usuario){
-		return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.cadastrarUsuario(usuario));
+		return ResponseEntity.status(HttpStatus.CREATED)
+				.body(usuarioService.cadastrarUsuario(usuario));
 	}
 	
 	@PostMapping("/logar")
-	public ResponseEntity<UsuarioLogin> autenticationEntity(@RequestBody Optional<UsuarioLogin>user){
-		return usuarioService.Logar(user).map(resp->ResponseEntity.ok(resp)).orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+	public ResponseEntity<UsuarioLogin> autentication(@RequestBody
+			Optional<UsuarioLogin>user){
+		return usuarioService.logar(user).map(resp->ResponseEntity.ok(resp))
+				.orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+		
 	}
-			
 	@PutMapping
 	public ResponseEntity<Usuario> put(@RequestBody Usuario usuario){
 		return ResponseEntity.ok(repository.save(usuario));
 	}
+	
 	@DeleteMapping("/{id}")
 	public void delete(@PathVariable long id) {
 		repository.deleteById(id);
 	}
+	
 }
-
-

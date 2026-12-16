@@ -15,7 +15,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name="tema")
 public class Tema {
-	
+
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private long id;
@@ -48,6 +48,8 @@ public class Tema {
 	public void setPostagem(List<Postagem> postagem) {
 		this.postagem = postagem;
 	}
-	
 
+	
+	
+	
 }

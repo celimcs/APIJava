@@ -13,10 +13,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="usuario") 
-
+@Table(name="usuario")
 public class Usuario {
-	
+
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private long id;
@@ -26,9 +25,9 @@ public class Usuario {
 	private String tipo;
 	private String senha;
 	
-	@OneToMany(mappedBy="usuario", cascade=CascadeType.ALL.REMOVE)
+	@OneToMany(mappedBy="usuario", cascade=CascadeType.REMOVE)
 	@JsonIgnoreProperties("usuario")
-	private List<Postagem> Postagem;
+	private List<Postagem> postagem;
 
 	public long getId() {
 		return id;
@@ -79,13 +78,13 @@ public class Usuario {
 	}
 
 	public List<Postagem> getPostagem() {
-		return Postagem;
+		return postagem;
 	}
 
 	public void setPostagem(List<Postagem> postagem) {
-		Postagem = postagem;
+		this.postagem = postagem;
 	}
-
 	
-
+	
+	
 }
